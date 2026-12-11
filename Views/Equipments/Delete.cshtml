@@ -1,0 +1,22 @@
+@model InventoryMvcApp.Models.Equipment
+@{ ViewData["Title"] = "Delete Equipment"; }
+
+<div class="card border-danger shadow-sm col-md-7">
+    <div class="card-header bg-danger text-white"><h5 class="mb-0">Confirm Delete: @Model.ItemName (@Model.AssetTag)</h5></div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Brand</dt><dd class="col-sm-8">@Model.Brand</dd>
+            <dt class="col-sm-4">Category</dt><dd class="col-sm-8">@Model.Category?.Name</dd>
+            <dt class="col-sm-4">Unit Cost</dt><dd class="col-sm-8">₱@Model.UnitCost.ToString("N2")</dd>
+            <dt class="col-sm-4">Stock</dt><dd class="col-sm-8">@Model.AvailableStock available of @Model.TotalQuantity total</dd>
+            <dt class="col-sm-4">Date Acquired</dt><dd class="col-sm-8">@Model.DateAcquired.ToShortDateString()</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <form asp-action="Delete" class="d-inline">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        </form>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</div>
