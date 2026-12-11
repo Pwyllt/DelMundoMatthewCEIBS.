@@ -1,0 +1,30 @@
+@model InventoryMvcApp.Models.BorrowRecord
+@{ ViewData["Title"] = "Borrow Equipment"; }
+
+<div class="card shadow-sm col-md-6">
+    <div class="card-header bg-primary text-white"><h5 class="mb-0">New Borrow Transaction</h5></div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="All" class="alert alert-danger py-2" style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+            <div class="mb-3">
+                <label asp-for="BorrowerId" class="form-label"></label>
+                <select asp-for="BorrowerId" asp-items="ViewBag.BorrowerId" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="EquipmentId" class="form-label"></label>
+                <select asp-for="EquipmentId" asp-items="ViewBag.EquipmentId" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity" class="form-control" value="1" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BorrowDate" class="form-label"></label>
+                <input asp-for="BorrowDate" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-success">Confirm Borrow</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
